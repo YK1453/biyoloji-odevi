@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ökaryot Hücre Anatomisi - Siber Sunum</title>
+    <style>
+        :root {
+            --bg-color: #03080f;
+            --primary: #00ffcc;
+            --secondary: #0088ff;
+            --text: #e2e8f0;
+            --pink: #ff0055;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            overflow-x: hidden;
+            height: 1100vh; /* 10 Organel + Giriş bölümü için uzunluk optimize edildi */
+        }
+
+        /* Sabit Görsel Sahne Alanı */
+        #visual-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Tek ve Detaylı Hücre Görseli */
+        .main-cell-image {
+            max-width: 70%;
+            max-height: 70%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 50px rgba(0, 255, 204, 0.25));
+            animation: cellPulse 8s infinite ease-in-out;
+            transition: transform 0.5s ease-out;
+        }
+
+        /* Lansman Tarzı Hafif Nefes Alma Animasyonu */
+        @keyframes cellPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 40px rgba(0, 255, 204, 0.2)); }
+            50% { transform: scale(1.03); filter: drop-shadow(0 0 60px rgba(0, 136, 255, 0.4)); }
+        }
+
+        /* Kaydırılan Bilgi Kutuları Bölümleri */
+        .scroll-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-left: 8%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Kutuları Sırayla Sağlı Sollu Yerleştirme */
+        .scroll-section:nth-child(even) {
+            padding-left: 0;
+            padding-right: 8%;
+            justify-content: flex-end;
+        }
+
+        /* Siber Bilgi Kutusu Tasarımı */
+        .info-box {
+            background: rgba(4, 12, 22, 0.93);
+            border-left: 5px solid var(--primary);
+            padding: 2.5rem;
+            max-width: 500px;
+            border-radius: 0 16px 16px 0;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85), inset 0 0 20px rgba(0, 255, 204, 0.03);
+            pointer-events: all;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* Kutu sağ taraftaysa kenarlık stilini değiştir */
+        .scroll-section:nth-child(even) .info-box {
+            border-left: none;
+            border-right: 5px solid var(--secondary);
+            border-radius: 16px 0 0 16px;
+        }
+
+        /* Görünür olan kutunun animasyonu */
+        .scroll-section.active .info-box {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        h2 { color: var(--primary); margin-bottom: 0.8rem; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px; }
+        .scroll-section:nth-child(even) h2 { color: var(--secondary); }
+        h3 { color: #94a3b8; margin-bottom: 0.5rem; font-size: 1.2rem; font-weight: 500; }
+        p { line-height: 1.8; color: #cbd5e1; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Planda Sabit Duran Tek Detaylı Görsel -->
+    <div id="visual-container">
+        <img src="images/eukaryote.png" class="main-cell-image" alt="Detaylı Ökaryot Hücre">
+    </div>
+
+    <!-- Öne Akacak Olan Bilgi Panelleri -->
+    <main>
+        <section class="scroll-section active">
+            <div class="info-box">
+                <h2>Ökaryot Hücre</h2>
+                <h3>Gelişmiş İç Mimari</h3>
+                <p>Canlılığın en gelişmiş üst model yapısına hoş geldiniz. Kalıtım maddesi zarla çevrili bir çekirdek içinde korunur ve gelişmiş donanım birimlerine (organellere) sahiptir. İncelemek için aşağı kaydırın.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>1. Çekirdek</h2>
+                <h3>Merkezi İşlem Birimi (CPU)</h3>
+                <p>Hücrenin ana yönetim ve komuta merkezidir. Bölünme, büyüme, protein sentezi gibi tüm hayati algoritmaları yöneten DNA sarmallarını içinde güvenle muhafaza eder.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>2. Mitokondri</h2>
+                <h3>Güç Enerji Santrali (PSU)</h3>
+                <p>Oksijenli solunum reaksiyonları gerçekleştirerek hücrenin yaşam yakıtı olan ATP enerjisini üretir. Kendine ait özel DNA'sı ve ribozomları vardır; gerektiğinde sayısını artırabilir.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>3. Ribozom</h2>
+                <h3>Protein Sentez Hattı</h3>
+                <p>Hücrenin en küçük ve zarsız tek organelidir. Çekirdekten gelen şifreli emirlere (mRNA) göre hücrenin yapı taşları ve enzimleri için gerekli olan protein zincirlerini üretir.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>4. Endoplazmik Retikulum</h2>
+                <h3>Hücre İçi Lojistik Ağı</h3>
+                <p>Hücre zarı ile çekirdek arasında uzanan, birbirine bağlı devasa kanallar ve tüneller bütünüdür. Hücre içi güvenli madde taşımacılığını ve sentezlenen maddelerin depolanmasını sağlar.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>5. Golgi Aygıtı</h2>
+                <h3>Paketleme ve Kargo Merkezi</h3>
+                <p>Üst üste dizilmiş yassı torbacıklardan oluşur. Endoplazmik retikulumdan gelen maddeleri işler, salgı moleküllerine dönüştürür, paketler ve hücre içinde ya da dışına gönderilmek üzere etiketler.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>6. Lizozom</h2>
+                <h3>Geri Dönüşüm ve Sindirim</h3>
+                <p>İçerisinde çok güçlü parçalayıcı (hidrolitik) enzimler barındırır. Hücre dışından alınan büyük molekülleri veya hücre içinde yaşlanıp işlevini yitirmiş eskiyen organelleri eriterek yok eder.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>7. Peroksizom</h2>
+                <h3>Toksin Temizleme Birimi</h3>
+                <p>Zehirli maddeleri etkisiz hale getiren özel bir merkezdir. Metabolizma esnasında oluşan çok tehlikeli Hidrojen Peroksiti ($H_2O_2$), bünyesindeki katalaz enzimi yardımıyla zararsız su ve oksijene ayrıştırır.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>8. Koful (Vakuol)</h2>
+                <h3>Depolama Alanı</h3>
+                <p>Tek katlı zarla çevrili, içi sıvı dolu odacıklardır. Hücrenin fazla suyunu, besin maddelerini veya metabolik atıklarını, dışarı atılma zamanı gelene kadar güvenli bir şekilde depolar.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>9. Sentrozom</h2>
+                <h3>Bölünme Organizatörü</h3>
+                <p>Sadece hayvan hücrelerinde (ve bazı ilkel bitkilerde) bulunur. Hücre bölünmeye başladığı an, kalıtım maddesini (kromozomları) zıt kutuplara kusursuz şekilde çekecek olan iğ ipliklerinin üretimini üstlenir.</p>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="info-box">
+                <h2>10. Kloroplast</h2>
+                <h3>Fotosentez Fabrikası</h3>
+                <p>Sadece bitki hücrelerinde yer alır. Güneş ışığını yakalayarak karbondioksit ve sudan, tüm canlılığın temel besin kaynağı olan glikozu ve soluduğumuz oksijeni üretir.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Sayfa kaydırıldıkça kutuları sırayla aktif eden JavaScript motoru
+        const sections = document.querySelectorAll('.scroll-section');
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + (window.innerHeight * 0.4);
+
+            sections.forEach((section) => {
+                if (scrollPos > section.offsetTop) {
+                    sections.forEach(s => s.classList.remove('active'));
+                    section.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
